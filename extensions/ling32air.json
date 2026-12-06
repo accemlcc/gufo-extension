@@ -10,14 +10,14 @@
   "source": "https://github.com/accemlcc/ling32-gufo-extension",
   "releases": [
     {
-      "version": "0.1.0",
-      "revision": "6c47b30a3f5d505dfb6032f0a5fca0d36bd9c44d",
-      "digest": "sha256:a58f8677b05b66f443b296b4f3dd7b6bd061c5d4c475228e7fce238412df8c3e",
+      "version": "0.1.1",
+      "revision": "12c90e2cf648c111cd00c87668d083e6733e8311",
+      "digest": "sha256:9105f1351ef3af3570dc53796c271f950a31c5e57d9e14f8ef0346379c4c954f",
       "api_version": ">= 0.3.29",
       "platforms": [
         "linux"
       ],
-      "notes": "Ling-3.2-air (bailingmoe3) on gfx1151: hybrid KDA + Gated MLA with interleaved M-RoPE, FP16 WMMA Flash-MLA prefill across all 7 MLA + MTP blk.42 layers, 1x-KV batched split-K MLA verify (N=1..4), ling3vl vision with 3D M-RoPE, tool calls, reasoning, and KDA+MLA+MTP+Vision prefix cache continuation; loads bartowski/Xylolabs Q4_K_M/Q5_K_M GGUFs. Tested on Gufo f816a9bf (API 0.3.64) and 71440da3 (API 0.3.29)."
+      "notes": "Ling-3.2-air (bailingmoe3) on gfx1151: hybrid KDA + Gated MLA with interleaved M-RoPE, FP16 WMMA Flash-MLA prefill across all 7 MLA + MTP blk.42 layers, KV-only MTP catch-up, zero-config 32K short-vocab MTP draft head with hysteresis fallback, adaptive confidence-gated MTP drafting (N=1..7), ling3vl vision with 3D M-RoPE, tool calls, reasoning, and KDA+MLA+MTP+Vision prefix cache continuation; includes serving/vision fixes (gufo_ext_cache link, unbounded image prompt counting, --speculative mtp gating). Verified with standalone gufo extension install on Gufo v0.40.0 (37f2000, API 0.3.67) and 71440da3 (API 0.3.29)."
     }
   ]
 }
