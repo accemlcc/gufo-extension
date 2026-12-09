@@ -380,6 +380,16 @@
       "releases": [
         {
           "api_version": ">= 0.3.73",
+          "digest": "sha256:282612bd5df9854a418e8e4a39b1aab78dd02d7e8b0d78a7bf43eb29ce22a68f",
+          "notes": "Add ComfyUI-layout single-file DiT checkpoint and LoRA support (kernels and arithmetic unchanged): new --krea2-transformer <file-or-dir> CLI option to swap DiT weights while reusing the base Qwen3-VL text encoder, tokenizer and VAE; automatic ComfyUI-to-Diffusers tensor remapping (model.diffusion_model.*, diffusion_model.* and bare blocks.*, including flat [36864] scale_shift_table reshape) for both --krea2-transformer and transformer/ single-file checkpoints; ComfyUI LoRA module aliases across all 28 DiT blocks, txtfusion blocks, global layers and fused QKV/gate_up layouts. Verified live loading and inference with ComfyUI single-file DiT + ComfyUI/Diffusers PEFT LoRAs and standalone gufo extension install on Gufo main (c9edbdc, API 0.3.73).",
+          "platforms": [
+            "linux"
+          ],
+          "revision": "e2dd76d01abb7e67a3773ed4ff68959cb87f409f",
+          "version": "0.1.1"
+        },
+        {
+          "api_version": ">= 0.3.73",
           "digest": "sha256:4aa57417bb18cbe3d078a0ed245ae036b3aee4afa3f4e2c3867a37733625fd38",
           "notes": "Krea 2 (Turbo & Raw) on gfx1151: custom BF16 and optional --krea2-quant int8 (W8A8, -11.3 GiB VRAM) RDNA 3.5 WMMA linear/SwiGLU kernels, native 4:1 GQA FlashAttention-2 with BF16 WMMA QK^T and P@V plus fused sigmoid gate (0 VGPR spills across all kernels), zero-padding Qwen3-VL text encoder with cached Krea2TextFusion + 3D RoPE, 16-ch AutoencoderKLQwenImage VAE decode/encode (img2img), and PEFT/DoRA LoRAs (incl. fused QKV/gate_up layouts). Verified vs PyTorch Diffusers (step-0 velocity cos=0.999889), ~31.4s warm 1024x1024 8-step BF16 (~1.9x faster than Unsloth Studio), non-square resolutions (832x1216, 1280x768, 512x640), img2img resize, CFG>1.0, bit-exact LoRA detach, INT8+LoRA, and standalone gufo extension install on Gufo main (c9edbdc, API 0.3.73).",
           "platforms": [
